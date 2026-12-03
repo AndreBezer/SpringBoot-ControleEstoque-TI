@@ -5,6 +5,7 @@ import com.bezer.Gerenciamento.de.Estoque.repository.FuncionarioRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class FuncionarioService {
@@ -18,9 +19,13 @@ public class FuncionarioService {
     // Retorna uma lista com todos os funcionarios
     public List<Funcionario> listarTodos(){return funcionarioRepository.findAll();}
 
-    public Funcionario listarPorCracha(Long cracha){ return funcionarioRepository.findByCracha(Long cracha);}
+    // POR QUE USAR OPTIONAL<>?
+    // Retorna Optional porque a busca pode não encontrar nenhum funcionário.
+    // Assim, em vez de devolver null (que causaria NullPointerException),
+    // quem chamar o método é obrigado a tratar o caso de resultado vazio.
+    public Optional<Funcionario> listarPorCracha(Long cracha){ return funcionarioRepository.findByCracha(cracha);}
 
-    public Funcionario listarPorId(Long id){return funcionarioRepository.findById(Long id);}
+    public Optional<Funcionario> listarPorId(Long id){return funcionarioRepository.findById(id);}
 
 
 }
