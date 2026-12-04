@@ -59,6 +59,18 @@ public class NotebookController {
         return ResponseEntity.ok(notebookAtualizado);
     }
 
+    @PutMapping("/{id}/emprestar/{funcionarioId}")
+    public ResponseEntity<Notebook> emprestar(@PathVariable Long id, @PathVariable Long funcionarioId){
+        Notebook notebookEmprestado = notebookService.emprestar(id, funcionarioId);
+        return ResponseEntity.ok(notebookEmprestado);
+    }
+
+    @PutMapping("/{id}/devolver")
+    public ResponseEntity<Notebook> devolver(@PathVariable Long id){
+        Notebook notebookDevolvido = notebookService.devolver(id);
+        return ResponseEntity.ok(notebookDevolvido);
+    }
+
     @PutMapping("/{id}/especificacoes")
     public ResponseEntity<Notebook> atualizarEspecificacoes(@PathVariable Long id, @RequestBody AtualizarEspecificacoesRequest request){
         Notebook notebookAtualizado = notebookService.atualizarEspecificacoes(id, request.apelidoComputador(), request.memRam(), request.memRom());
