@@ -1,7 +1,9 @@
 package com.bezer.Gerenciamento.de.Estoque.service;
 
+import com.bezer.Gerenciamento.de.Estoque.model.Funcionario;
 import com.bezer.Gerenciamento.de.Estoque.model.Notebook;
 import com.bezer.Gerenciamento.de.Estoque.model.StatusNotebook;
+import com.bezer.Gerenciamento.de.Estoque.repository.FuncionarioRepository;
 import com.bezer.Gerenciamento.de.Estoque.repository.NotebookRepository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
@@ -12,9 +14,11 @@ import java.util.List;
 public class NotebookService {
 
     public final NotebookRepository notebookRepository;
+    public final FuncionarioRepository funcionarioRepository;
 
-    public NotebookService(NotebookRepository notebookRepository){
+    public NotebookService(NotebookRepository notebookRepository, FuncionarioRepository funcionarioRepository){
         this.notebookRepository = notebookRepository;
+        this.funcionarioRepository = funcionarioRepository;
     }
 
     public List<Notebook> ListarTodos(){
@@ -53,23 +57,31 @@ public class NotebookService {
 
         validarEspecificacoes(notebook.getApelidoComputador(), notebook.getMemRam(), notebook.getMemRom(), null);
 
+        notebook.setId(null);          // garante que será criado um novo registro, nunca uma atualização
+        notebook.setFuncionario(null); // todo notebook novo entra em estoque; para emprestar use o método emprestar
         notebook.setStatus(StatusNotebook.DISPONIVEL);
 
         return notebookRepository.save(notebook);
     }
 
+    // Empresta um notebook DISPONIVEL para um funcionario: grava a ligação e muda o status para EMPRESTADO
     @Transactional
-    public Notebook emprestar(Long id){
+    public Notebook emprestar(Long id, Long funcionarioId){
         Notebook notebook = ListarPorId(id);
 
         if (notebook.getStatus() != StatusNotebook.DISPONIVEL){
             throw new RuntimeException("Notebook indisponivel. Status atual: " + notebook.getStatus());
         }
 
+        Funcionario funcionario = funcionarioRepository.findById(funcionarioId)
+                .orElseThrow(() -> new RuntimeException("Funcionário com o id " + funcionarioId + " não foi encontrado!"));
+
+        notebook.setFuncionario(funcionario);
         notebook.setStatus(StatusNotebook.EMPRESTADO);
         return notebookRepository.save(notebook);
     }
 
+    // Devolve um notebook EMPRESTADO: desfaz a ligação com o funcionario e volta o status para DISPONIVEL
     @Transactional
     public Notebook devolver(Long id){
         Notebook notebook = ListarPorId(id);
@@ -78,6 +90,7 @@ public class NotebookService {
             throw new RuntimeException("Só é possível devolver um notebook emprestado. Status atual: " + notebook.getStatus());
         }
 
+        notebook.setFuncionario(null);
         notebook.setStatus(StatusNotebook.DISPONIVEL);
         return notebookRepository.save(notebook);
     }
@@ -85,6 +98,18 @@ public class NotebookService {
     @Transactional
     public Notebook alterarStatus(Long id, StatusNotebook novoStatus) {
         Notebook notebook = ListarPorId(id);
+
+        if (novoStatus == null){
+            throw new RuntimeException("O status é obrigatório.");
+        }
+
+        // EMPRESTADO precisa de um funcionario, então só pode ser definido pelo método emprestar
+        if (novoStatus == StatusNotebook.EMPRESTADO){
+            throw new RuntimeException("Para emprestar um notebook use o empréstimo informando o funcionário.");
+        }
+
+        // se o notebook estava com alguém e mudou para outro status (ex.: MANUTENCAO), ele deixa de estar com o funcionario
+        notebook.setFuncionario(null);
         notebook.setStatus(novoStatus);
         return notebookRepository.save(notebook);
     }
