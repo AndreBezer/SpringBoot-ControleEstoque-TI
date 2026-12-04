@@ -74,8 +74,12 @@ Base: `/Notebook`
 | GET | `/Notebook/rom/{gb}` | Lista notebooks com o armazenamento informado |
 | POST | `/Notebook/add` | Cadastra um notebook |
 | PUT | `/Notebook/{id}` | Atualiza o status |
+| PUT | `/Notebook/{id}/emprestar/{funcionarioId}` | Empresta o notebook a um funcionário (só se estiver DISPONIVEL) |
+| PUT | `/Notebook/{id}/devolver` | Devolve o notebook (só se estiver EMPRESTADO) e libera o funcionário |
 | PUT | `/Notebook/{id}/especificacoes` | Atualiza apelido, RAM e ROM |
 | DELETE | `/Notebook/{id}` | Remove um notebook (não permitido se estiver emprestado) |
+
+Todo notebook cadastrado entra como `DISPONIVEL` e sem funcionário. O status `EMPRESTADO` só é definido pela rota de empréstimo, que grava o funcionário responsável. Ao mudar o status de um notebook emprestado para outro (ex.: `MANUTENCAO`), a ligação com o funcionário é desfeita.
 
 ### Exemplo de cadastro
 
@@ -113,6 +117,21 @@ Base: `/Notebook`
   "memRom": 1024
 }
 ```
+
+## Funcionários
+
+Base: `/Funcionario`
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/Funcionario` | Lista todos os funcionários |
+| GET | `/Funcionario/{id}` | Busca por id (404 se não existir) |
+| GET | `/Funcionario/cracha/{cracha}` | Busca por crachá (404 se não existir) |
+| GET | `/Funcionario/setor/{setor}` | Lista por setor |
+| GET | `/Funcionario/nome/{nome}` | Busca por parte do nome |
+| POST | `/Funcionario/add` | Cadastra um funcionário |
+| PUT | `/Funcionario/{id}` | Atualiza nome, crachá e setor |
+| DELETE | `/Funcionario/{id}` | Remove um funcionário (não permitido se tiver notebook) |
 
 ## Autor
 
