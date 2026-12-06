@@ -65,7 +65,7 @@ public class FuncionarioService {
     public void deletar(Long id){
         Funcionario funcionario = buscarOuFalhar(id);
 
-        if (!funcionario.getNotebook().isEmpty()){
+        if (funcionario.getNotebook() != null){
             throw new RuntimeException("Não é possível excluir um funcionário que possui notebook. Devolva os equipamentos primeiro.");
         }
 
