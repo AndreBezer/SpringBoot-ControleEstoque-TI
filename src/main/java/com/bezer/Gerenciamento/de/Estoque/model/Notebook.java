@@ -34,8 +34,8 @@ public class Notebook {
     @Column(nullable = false, length = 30)
     private StatusNotebook status;
 
-    @ManyToOne
-    @JoinColumn(name = "funcionario_id") // fica nulo enquanto o item está em estoque
+    @OneToOne
+    @JoinColumn(name = "funcionario_id", unique = true)
     private Funcionario funcionario;
 
     public Notebook() {
