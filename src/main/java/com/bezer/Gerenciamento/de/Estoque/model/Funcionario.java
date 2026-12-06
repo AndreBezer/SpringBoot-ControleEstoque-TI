@@ -25,13 +25,13 @@ public class Funcionario {
     private SetorFuncionario setorFuncionario;
 
     @JsonIgnore
-    @OneToMany(mappedBy = "funcionario")
-    private List<Notebook> notebook = new ArrayList<>();
+    @OneToOne(mappedBy = "funcionario")
+    private Notebook notebook;
 
     public Funcionario() {
     }
 
-    public Funcionario(Long id, String nome, Long cracha, SetorFuncionario setorFuncionario, List<Notebook> notebook) {
+    public Funcionario(Long id, String nome, Long cracha, SetorFuncionario setorFuncionario, Notebook notebook) {
         this.id = id;
         this.nome = nome;
         this.cracha = cracha;
@@ -71,11 +71,11 @@ public class Funcionario {
         this.setorFuncionario = setorFuncionario;
     }
 
-    public List<Notebook> getNotebook() {
+    public Notebook getNotebook() {
         return notebook;
     }
 
-    public void setNotebook(List<Notebook> notebook) {
+    public void setNotebook(Notebook notebook) {
         this.notebook = notebook;
     }
 }
