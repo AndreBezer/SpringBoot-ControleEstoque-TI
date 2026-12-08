@@ -19,7 +19,7 @@ public class Telefone {
     private String statusTelefone;
 
     @Column(nullable = false, unique = true)
-    private String tagPatrimonioCelular;
+    private String imei;
 
     @OneToOne
     @JoinColumn(name = "funcionario_id")
@@ -28,12 +28,12 @@ public class Telefone {
     public Telefone() {
     }
 
-    public Telefone(Long id, String marca, String modelo, String statusTelefone, String tagPatrimonioCelular, Funcionario funcionario) {
+    public Telefone(Long id, String marca, String modelo, String statusTelefone, String imei, Funcionario funcionario) {
         this.id = id;
         this.marca = marca;
         this.modelo = modelo;
         this.statusTelefone = statusTelefone;
-        this.tagPatrimonioCelular = tagPatrimonioCelular;
+        this.imei = imei;
         this.funcionario = funcionario;
     }
 
@@ -69,12 +69,12 @@ public class Telefone {
         this.statusTelefone = statusTelefone;
     }
 
-    public String getTagPatrimonioCelular() {
-        return tagPatrimonioCelular;
+    public String getImei() {
+        return imei;
     }
 
-    public void setTagPatrimonioCelular(String tagPatrimonioCelular) {
-        this.tagPatrimonioCelular = tagPatrimonioCelular;
+    public void setImei(String  imei) {
+        this.imei = imei;
     }
 
     public Funcionario getFuncionario() {
