@@ -57,7 +57,7 @@ public class NotebookService {
 
         validarEspecificacoes(notebook.getApelidoComputador(), notebook.getMemRam(), notebook.getMemRom(), null);
 
-        notebook.setId(null);          // garante que será criado um novo registro, nunca uma atualização
+        notebook.setId(null);          // garante que será criado um registro, nunca uma atualização
         notebook.setFuncionario(null); // todo notebook novo entra em estoque; para emprestar use o método emprestar
         notebook.setStatus(StatusNotebook.DISPONIVEL);
 
@@ -70,7 +70,7 @@ public class NotebookService {
         Notebook notebook = ListarPorId(id);
 
         if (notebook.getStatus() != StatusNotebook.DISPONIVEL){
-            throw new RuntimeException("Notebook indisponivel. Status atual: " + notebook.getStatus());
+            throw new RuntimeException("Notebook indisponível. Status atual: " + notebook.getStatus());
         }
 
         Funcionario funcionario = funcionarioRepository.findById(funcionarioId)
@@ -108,7 +108,7 @@ public class NotebookService {
             throw new RuntimeException("Para emprestar um notebook use o empréstimo informando o funcionário.");
         }
 
-        // se o notebook estava com alguém e mudou para outro status (ex.: MANUTENCAO), ele deixa de estar com o funcionario
+        // se o notebook estava com alguém e mudou para outro status (ex.: MANUTENÇÃO), ele deixa de estar com o funcionario
         notebook.setFuncionario(null);
         notebook.setStatus(novoStatus);
         return notebookRepository.save(notebook);
