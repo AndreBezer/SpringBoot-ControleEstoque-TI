@@ -2,15 +2,14 @@ package com.bezer.Gerenciamento.de.Estoque.repository;
 
 import com.bezer.Gerenciamento.de.Estoque.model.StatusTelefone;
 import com.bezer.Gerenciamento.de.Estoque.model.Telefone;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface TelefoneRepository {
-
-    Optional<Telefone> findById(Long id);
+public interface TelefoneRepository extends JpaRepository<Telefone, Long> {
 
     List<Telefone> findByStatus(StatusTelefone statusTelefone);
 
@@ -18,5 +17,5 @@ public interface TelefoneRepository {
 
     Optional<Telefone> findByImei(String imei);
 
-    Optional<Telefone> findByMarca(String marca);
+    List<Telefone> findByMarca(String marca);
 }
