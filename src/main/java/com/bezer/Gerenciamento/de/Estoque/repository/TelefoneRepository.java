@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface TelefoneRepositoy {
+public interface TelefoneRepository {
 
     Optional<Telefone> findById(Long id);
 
