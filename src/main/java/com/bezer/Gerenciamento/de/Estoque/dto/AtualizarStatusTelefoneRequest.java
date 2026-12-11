@@ -1,4 +1,5 @@
 package com.bezer.Gerenciamento.de.Estoque.dto;
 
-public class AtualizarStatusTelefoneRequest {
-}
+import com.bezer.Gerenciamento.de.Estoque.model.StatusTelefone;
+
+public record AtualizarStatusTelefoneRequest(StatusTelefone status) {}
