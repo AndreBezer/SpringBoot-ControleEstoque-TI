@@ -11,9 +11,11 @@ import java.util.Optional;
 @Repository
 public interface TelefoneRepository extends JpaRepository<Telefone, Long> {
 
-    List<Telefone> findByStatus(StatusTelefone statusTelefone);
+    // O nome precisa bater com o campo da entidade (statusTelefone)
+    List<Telefone> findByStatusTelefone(StatusTelefone statusTelefone);
 
-    boolean existisByImei(String imei);
+    // Retorna true se já existe um telefone com esse IMEI
+    boolean existsByImei(String imei);
 
     Optional<Telefone> findByImei(String imei);
 
