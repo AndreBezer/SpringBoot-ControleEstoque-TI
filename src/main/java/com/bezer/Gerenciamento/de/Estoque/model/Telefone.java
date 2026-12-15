@@ -16,7 +16,9 @@ public class Telefone {
     @Column(nullable = false, length = 30)
     private String modelo;
 
-    private String statusTelefone;
+    @Enumerated(EnumType.STRING)
+    @Column(length = 30)
+    private StatusTelefone statusTelefone;
 
     @Column(nullable = false, unique = true)
     private String imei;
@@ -28,7 +30,7 @@ public class Telefone {
     public Telefone() {
     }
 
-    public Telefone(Long id, String marca, String modelo, String statusTelefone, String imei, Funcionario funcionario) {
+    public Telefone(Long id, String marca, String modelo, StatusTelefone statusTelefone, String imei, Funcionario funcionario) {
         this.id = id;
         this.marca = marca;
         this.modelo = modelo;
@@ -61,11 +63,11 @@ public class Telefone {
         this.modelo = modelo;
     }
 
-    public String getStatusTelefone() {
+    public StatusTelefone getStatusTelefone() {
         return statusTelefone;
     }
 
-    public void setStatusTelefone(String statusTelefone) {
+    public void setStatusTelefone(StatusTelefone statusTelefone) {
         this.statusTelefone = statusTelefone;
     }
 
@@ -73,7 +75,7 @@ public class Telefone {
         return imei;
     }
 
-    public void setImei(String  imei) {
+    public void setImei(String imei) {
         this.imei = imei;
     }
 
