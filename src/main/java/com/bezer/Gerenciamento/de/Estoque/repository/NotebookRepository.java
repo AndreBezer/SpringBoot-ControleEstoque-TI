@@ -56,4 +56,6 @@ public interface NotebookRepository extends JpaRepository<Notebook, Long> {
      * Retorna lista vazia se não houver nenhum.
      */
     List<Notebook> findByMemRom(Integer memRom);
+
+    boolean existsByFuncionarioId(Long funcionarioId);
 }
